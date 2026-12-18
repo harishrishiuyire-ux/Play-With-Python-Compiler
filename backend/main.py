@@ -205,6 +205,12 @@ async def no_caching(request, call_next):
     return response
 
 
+if ON_RENDER:  # On your own computer, dev.py shows the website here instead.
+    @app.get("/")
+    def home():
+        return {"message": "The Play With Python login server is running.", "website": SITE_URL or "Not connected yet"}
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True}
