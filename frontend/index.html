@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play With Python Compiler</title>
+<meta name="description" content="Write and run Python in your browser. Log in to save your programs.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div id="loading" class="loading" role="status">Opening Play With Python…</div>
+
+<main id="login" class="login" hidden>
+  <section class="pitch">
+    <p class="brand"><img src="icon.svg" alt="" width="28" height="28">Play With Python Compiler</p>
+    <h1 class="sr-only">Learn Python by running it</h1>
+    <div class="poem" aria-hidden="true"><div><b>while</b> learning:</div><div class="i1">write()</div><div class="i1">run()</div><div class="i1"><b>if</b> error:</div><div class="i2">read(error)</div><div class="i2">fix()</div></div>
+    <p class="pitch-note">Write Python, run it here, and keep every program you save. Nothing to install.</p>
+  </section>
+  <section class="door">
+    <form id="auth-form" novalidate>
+      <h2 id="auth-title">Log in to start coding</h2>
+      <p id="auth-error" class="error" role="alert"></p>
+      <a id="google" class="google" href="/api/google/start" hidden>Continue with Google</a>
+      <p id="or" class="or" hidden>or use your email</p>
+      <label id="name-row" hidden>Name<input id="name" autocomplete="name" maxlength="80"></label>
+      <label>Email<input id="email" type="email" autocomplete="email" maxlength="254"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" maxlength="200"></label>
+      <p id="password-hint" class="hint" hidden>At least 8 characters.</p>
+      <button id="auth-submit" class="primary wide">Log in</button>
+      <p class="switch"><span id="switch-text">New here?</span> <button type="button" id="switch" class="link">Create an account</button></p>
+    </form>
+  </section>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <button id="menu" class="quiet menu" aria-expanded="false" aria-controls="side">Programs</button>
+    <p class="brand"><img src="icon.svg" alt="" width="24" height="24"><span>Play With Python</span></p>
+    <input id="title" class="title" aria-label="Program name" maxlength="80" spellcheck="false">
+    <span id="saved" class="saved" role="status"></span>
+    <span class="grow"></span>
+    <button id="theme" class="quiet">Dark theme</button>
+    <span id="who" class="who"></span>
+    <button id="logout" class="quiet">Log out</button>
+  </header>
+
+  <nav id="side" class="side" aria-label="Programs">
+    <div class="side-head"><h2>My programs</h2><button id="new" class="quiet">New</button></div>
+    <ul id="mine"></ul>
+    <p id="mine-empty" class="empty">Nothing saved yet. Press Save to keep a program here.</p>
+    <h2 class="side-title">Examples</h2>
+    <div id="examples"></div>
+  </nav>
+
+  <section class="work" aria-label="Code editor">
+    <div class="bar">
+      <button id="run" class="run" title="Ctrl or Cmd + Enter">Run</button>
+      <button id="stop" class="stop" hidden>Stop</button>
+      <button id="save" class="quiet" title="Ctrl or Cmd + S">Save</button>
+      <button id="download" class="quiet">Download .py</button>
+      <span class="grow"></span>
+      <span id="version" class="version" role="status">Starting Python…</span>
+    </div>
+    <div id="editor" class="editor"></div>
+  </section>
+
+  <section class="console" aria-label="Output">
+    <div class="bar">
+      <h2>Output</h2>
+      <span id="result" class="result" role="status"></span>
+      <span class="grow"></span>
+      <button id="clear" class="quiet">Clear</button>
+    </div>
+    <div id="screen" class="screen" tabindex="0"><p id="idle" class="idle">Press Run to see what your program prints.</p><pre id="out"></pre><form id="ask" hidden><input id="answer" aria-label="Type a value for your program" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10000"><button class="link">Enter</button></form></div>
+  </section>
+</div>
+
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/python.js"></script>
+<script src="vendor/codemirror/matchbrackets.js"></script>
+<script src="vendor/codemirror/closebrackets.js"></script>
+<script src="vendor/codemirror/comment.js"></script>
+<script src="vendor/codemirror/active-line.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
